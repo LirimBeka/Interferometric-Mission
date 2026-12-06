@@ -18,6 +18,15 @@ moments: at the start, after one orbit and after two orbits.
 
 Official challenge description: https://github.com/esa/SpOC3
 
+## Status
+
+Work in progress.
+
+Done so far:
+- official problem settings for the three problems
+- Earth–Moon equations of motion (CR3BP) and the state transition matrix
+- propagation of the mothership orbit
+
 ## Setup
 
 ```bash
