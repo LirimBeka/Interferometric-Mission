@@ -26,6 +26,7 @@ Done so far:
 - official problem settings for the three problems
 - Earth–Moon equations of motion (CR3BP) and the state transition matrix
 - propagation of the mothership orbit
+- motion of the satellite formation relative to the mothership
 
 ## Setup
 
