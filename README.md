@@ -29,6 +29,7 @@ Done so far:
 - motion of the satellite formation relative to the mothership
 - observation grid and fill factor (ESA scoring rules)
 - the official objective function
+- command line, random search baseline, saving results
 
 ## Setup
 
@@ -38,6 +39,22 @@ python -m venv .venv
 # Mac/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 ```
+
+## Usage
+
+Run random search and save the best solution in `results/solutions/`:
+
+```bash
+python main.py optimize --problem easy --method random --evaluations 20000 --velocity-scale 0.1
+```
+
+Score a saved solution:
+
+```bash
+python main.py evaluate --problem easy --solution results/solutions/easy_random.npy
+```
+
+`--problem` accepts `easy`, `medium`, `hard` or the official ESA problem id.
 
 ## Running the tests
 

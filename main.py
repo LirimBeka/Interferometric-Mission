@@ -1,0 +1,91 @@
+"""
+Command line for the SpOC-3 Interferometric Mission project.
+
+Examples
+--------
+Score a saved solution:
+    python main.py evaluate --problem easy --solution results/solutions/easy_random.npy
+
+Run an optimiser and save the best solution:
+    python main.py optimize --problem easy --method random --evaluations 20000 --velocity-scale 0.02
+"""
+
+import argparse
+import sys
+from pathlib import Path
+
+# Make the package in src/ importable without installing it
+sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
+
+from interferometry.config import MU, get_problem          # noqa: E402
+from interferometry.objective import Objective              # noqa: E402
+from interferometry.optimizers import random_search         # noqa: E402
+from interferometry.results import save_result, load_vector  # noqa: E402
+
+TIME_LABELS = ["t = 0", "t = T", "t = 2T"]
+
+
+def print_report(objective, x):
+    """Print the score and the fill factor of every plane at every time."""
+    details = objective.details(x)
+    print(f"{'':8s} {'XY':>8s} {'XZ':>8s} {'YZ':>8s} {'sum':>8s}")
+    for label, factors in zip(TIME_LABELS, details):
+        total = sum(factors.values())
+        print(f"{label:8s} {factors['XY']:8.4f} {factors['XZ']:8.4f} {factors['YZ']:8.4f} {total:8.4f}")
+    print(f"\nObjective value: {objective(x):.6f}   (best possible: {objective.best_possible:.6f})")
+
+
+def command_evaluate(args):
+    config = get_problem(args.problem)
+    objective = Objective(config, MU)
+    x = load_vector(args.solution)
+    print(f"Problem: {config.name} ({config.problem_id})\n")
+    print_report(objective, x)
+
+
+def command_optimize(args):
+    config = get_problem(args.problem)
+    objective = Objective(config, MU)
+    print(f"Problem: {config.name} ({config.problem_id}), method: {args.method}")
+
+    if args.method == "random":
+        result = random_search(objective, args.evaluations, seed=args.seed,
+                               velocity_scale=args.velocity_scale)
+    else:
+        raise ValueError(f"Unknown method: {args.method}")
+
+    print(f"Finished: {result.n_evaluations} evaluations in {result.seconds:.1f} s\n")
+    print_report(objective, result.x)
+    vector_path, summary_path = save_result(result, config, args.results_dir)
+    print(f"\nSaved: {vector_path} and {summary_path}")
+
+
+def build_parser():
+    parser = argparse.ArgumentParser(description="ESA SpOC-3 Interferometric Mission")
+    commands = parser.add_subparsers(dest="command", required=True)
+
+    evaluate = commands.add_parser("evaluate", help="score a saved solution")
+    evaluate.add_argument("--problem", required=True, help="easy, medium, hard or an ESA problem id")
+    evaluate.add_argument("--solution", required=True, help="path to a .npy decision vector")
+    evaluate.set_defaults(func=command_evaluate)
+
+    optimize = commands.add_parser("optimize", help="run an optimiser and save the best solution")
+    optimize.add_argument("--problem", required=True, help="easy, medium, hard or an ESA problem id")
+    optimize.add_argument("--method", default="random", choices=["random"])
+    optimize.add_argument("--evaluations", type=int, default=10000)
+    optimize.add_argument("--seed", type=int, default=0)
+    optimize.add_argument("--velocity-scale", type=float, default=1.0,
+                          help="draw velocities from [-10, 10] times this value")
+    optimize.add_argument("--results-dir", default="results")
+    optimize.set_defaults(func=command_optimize)
+
+    return parser
+
+
+def main(argv=None):
+    args = build_parser().parse_args(argv)
+    args.func(args)
+
+
+if __name__ == "__main__":
+    main()
