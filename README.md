@@ -28,6 +28,7 @@ Done so far:
 - propagation of the mothership orbit
 - motion of the satellite formation relative to the mothership
 - observation grid and fill factor (ESA scoring rules)
+- the official objective function
 
 ## Setup
 
