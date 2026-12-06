@@ -27,6 +27,7 @@ Done so far:
 - Earth–Moon equations of motion (CR3BP) and the state transition matrix
 - propagation of the mothership orbit
 - motion of the satellite formation relative to the mothership
+- observation grid and fill factor (ESA scoring rules)
 
 ## Setup
 
