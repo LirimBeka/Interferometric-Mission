@@ -33,6 +33,7 @@ Done so far:
 - differential evolution optimiser
 - search in grid positions at two observation times (`grid-de`)
 - final experiments and best solutions (`results/`)
+- submission files in ESA's format (`results/submissions/`)
 
 ## Setup
 
@@ -111,6 +112,18 @@ The best decision vectors are in `results/solutions/<problem>_best.npy`;
 ```bash
 python main.py evaluate --problem medium --solution results/solutions/medium_best.npy
 ```
+
+## Submitting to ESA's Optimize platform
+
+Write a submission file for a solution:
+
+```bash
+python main.py submit --problem medium --solution results/solutions/medium_best.npy
+```
+
+The file is saved as `results/submissions/<problem id>.json` and can be
+uploaded at https://optimize.esa.int/submit. Submissions for the best
+solutions of all three problems are already in `results/submissions/`.
 
 ## Running the tests
 

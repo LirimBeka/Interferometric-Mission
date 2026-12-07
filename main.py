@@ -10,6 +10,9 @@ Run an optimiser and save the best solution:
     python main.py optimize --problem easy --method random --evaluations 20000
     python main.py optimize --problem easy --method de --evaluations 60000
     python main.py optimize --problem medium --method grid-de --evaluations 20000
+
+Write an ESA submission file for a solution:
+    python main.py submit --problem medium --solution results/solutions/medium_best.npy
 """
 
 import argparse
@@ -28,6 +31,7 @@ from interferometry.optimizers import (                     # noqa: E402
     search_bounds,
 )
 from interferometry.results import save_result, load_vector  # noqa: E402
+from interferometry.submission import create_submission    # noqa: E402
 
 TIME_LABELS = ["t = 0", "t = T", "t = 2T"]
 
@@ -87,6 +91,18 @@ def command_optimize(args):
     print(f"\nSaved: {vector_path} and {summary_path}")
 
 
+def command_submit(args):
+    config = get_problem(args.problem)
+    objective = Objective(config, MU)
+    x = load_vector(args.solution)
+    value = objective(x)
+    output = args.output or f"results/submissions/{config.problem_id}.json"
+    description = args.description or f"objective value {value:.6f}"
+    path = create_submission(x, config, output, name=args.name, description=description)
+    print(f"Problem: {config.name} ({config.problem_id}), objective value {value:.6f}")
+    print(f"Submission written to {path}")
+
+
 def build_parser():
     parser = argparse.ArgumentParser(description="ESA SpOC-3 Interferometric Mission")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -108,6 +124,15 @@ def build_parser():
     optimize.add_argument("--crossover", type=float, default=0.9, help="DE crossover rate CR")
     optimize.add_argument("--results-dir", default="results")
     optimize.set_defaults(func=command_optimize)
+
+    submit = commands.add_parser("submit", help="write an ESA submission file for a solution")
+    submit.add_argument("--problem", required=True, help="easy, medium, hard or an ESA problem id")
+    submit.add_argument("--solution", required=True, help="path to a .npy decision vector")
+    submit.add_argument("--output", default=None,
+                        help="output file (default: results/submissions/<problem id>.json)")
+    submit.add_argument("--name", default="", help="title shown on the platform")
+    submit.add_argument("--description", default="", help="description (default: the objective value)")
+    submit.set_defaults(func=command_submit)
 
     return parser
 
