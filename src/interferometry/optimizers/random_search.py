@@ -9,6 +9,7 @@ import time
 
 import numpy as np
 
+from .bounds import search_bounds
 from .result import OptimizationResult
 
 
@@ -23,14 +24,7 @@ def random_search(objective, n_evaluations, seed=0, velocity_scale=1.0, record_e
     """
     if n_evaluations < 1:
         raise ValueError("n_evaluations must be at least 1")
-    if not 0 < velocity_scale <= 1:
-        raise ValueError("velocity_scale must be in (0, 1]")
-
-    config = objective.config
-    lower, upper = config.bounds()
-    n_pos = 3 * config.n_sats
-    lower[n_pos:] *= velocity_scale
-    upper[n_pos:] *= velocity_scale
+    lower, upper = search_bounds(objective.config, velocity_scale)
 
     rng = np.random.default_rng(seed)
     start = time.perf_counter()

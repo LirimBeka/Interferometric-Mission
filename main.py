@@ -7,7 +7,8 @@ Score a saved solution:
     python main.py evaluate --problem easy --solution results/solutions/easy_random.npy
 
 Run an optimiser and save the best solution:
-    python main.py optimize --problem easy --method random --evaluations 20000 --velocity-scale 0.02
+    python main.py optimize --problem easy --method random --evaluations 20000
+    python main.py optimize --problem easy --method de --evaluations 60000
 """
 
 import argparse
@@ -19,7 +20,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 
 from interferometry.config import MU, get_problem          # noqa: E402
 from interferometry.objective import Objective              # noqa: E402
-from interferometry.optimizers import random_search         # noqa: E402
+from interferometry.optimizers import (                     # noqa: E402
+    random_search,
+    differential_evolution,
+    search_bounds,
+)
 from interferometry.results import save_result, load_vector  # noqa: E402
 
 TIME_LABELS = ["t = 0", "t = T", "t = 2T"]
@@ -51,6 +56,14 @@ def command_optimize(args):
     if args.method == "random":
         result = random_search(objective, args.evaluations, seed=args.seed,
                                velocity_scale=args.velocity_scale)
+    elif args.method == "de":
+        lower, upper = search_bounds(config, args.velocity_scale)
+        result = differential_evolution(
+            objective, lower, upper, args.evaluations,
+            population_size=args.population, mutation=args.mutation,
+            crossover=args.crossover, seed=args.seed, target=objective.best_possible,
+        )
+        result.settings["velocity_scale"] = args.velocity_scale
     else:
         raise ValueError(f"Unknown method: {args.method}")
 
@@ -71,11 +84,14 @@ def build_parser():
 
     optimize = commands.add_parser("optimize", help="run an optimiser and save the best solution")
     optimize.add_argument("--problem", required=True, help="easy, medium, hard or an ESA problem id")
-    optimize.add_argument("--method", default="random", choices=["random"])
+    optimize.add_argument("--method", default="de", choices=["random", "de"])
     optimize.add_argument("--evaluations", type=int, default=10000)
     optimize.add_argument("--seed", type=int, default=0)
-    optimize.add_argument("--velocity-scale", type=float, default=1.0,
-                          help="draw velocities from [-10, 10] times this value")
+    optimize.add_argument("--velocity-scale", type=float, default=0.1,
+                          help="search velocities in [-10, 10] times this value (default 0.1)")
+    optimize.add_argument("--population", type=int, default=50, help="DE population size")
+    optimize.add_argument("--mutation", type=float, default=0.5, help="DE mutation factor F")
+    optimize.add_argument("--crossover", type=float, default=0.9, help="DE crossover rate CR")
     optimize.add_argument("--results-dir", default="results")
     optimize.set_defaults(func=command_optimize)
 

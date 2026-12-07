@@ -67,7 +67,7 @@ def test_command_line_optimize_and_evaluate(tmp_path):
     # Run main.py the same way a user would, in a temporary results folder
     run = [sys.executable, str(PROJECT_ROOT / "main.py")]
     optimize = subprocess.run(
-        run + ["optimize", "--problem", "easy", "--evaluations", "50",
+        run + ["optimize", "--problem", "easy", "--method", "random", "--evaluations", "50",
                "--velocity-scale", "0.05", "--results-dir", str(tmp_path)],
         capture_output=True, text=True, check=True,
     )

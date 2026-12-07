@@ -30,6 +30,7 @@ Done so far:
 - observation grid and fill factor (ESA scoring rules)
 - the official objective function
 - command line, random search baseline, saving results
+- differential evolution optimiser
 
 ## Setup
 
@@ -42,11 +43,16 @@ pip install -r requirements.txt
 
 ## Usage
 
-Run random search and save the best solution in `results/solutions/`:
+Run an optimiser and save the best solution in `results/solutions/`:
 
 ```bash
-python main.py optimize --problem easy --method random --evaluations 20000 --velocity-scale 0.1
+python main.py optimize --problem easy --method de --evaluations 60000
+python main.py optimize --problem easy --method random --evaluations 20000
 ```
+
+Methods: `de` (differential evolution, default) and `random` (random search,
+used as a baseline). Velocities are searched in [-10, 10] × `--velocity-scale`
+(default 0.1).
 
 Score a saved solution:
 
