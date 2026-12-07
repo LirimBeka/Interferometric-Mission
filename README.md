@@ -31,6 +31,7 @@ Done so far:
 - the official objective function
 - command line, random search baseline, saving results
 - differential evolution optimiser
+- search in grid positions at two observation times (`grid-de`)
 
 ## Setup
 
@@ -46,13 +47,37 @@ pip install -r requirements.txt
 Run an optimiser and save the best solution in `results/solutions/`:
 
 ```bash
+python main.py optimize --problem medium --method grid-de --evaluations 20000
 python main.py optimize --problem easy --method de --evaluations 60000
 python main.py optimize --problem easy --method random --evaluations 20000
 ```
 
-Methods: `de` (differential evolution, default) and `random` (random search,
-used as a baseline). Velocities are searched in [-10, 10] × `--velocity-scale`
-(default 0.1).
+Methods:
+- `grid-de` (default): differential evolution on the grid positions of the
+  satellites at t = 0 and t = 2T; starting velocities are computed from them.
+- `de`: differential evolution directly on ESA's decision vector.
+  Velocities are searched in [-10, 10] × `--velocity-scale` (default 0.1).
+- `random`: random search, used as a baseline.
+
+## Method comparison
+
+20,000 evaluations, seed 0 (lower is better):
+
+| Problem | random | de | grid-de | best possible |
+|---|---|---|---|---|
+| easy | -0.0476 | -0.1383 | **-0.1429** (after 2,717 evaluations) | -0.1429 |
+| medium | -0.0375 | -0.0970 | **-0.8049** | -2.7858 |
+| hard | -0.0232 | -0.0375 | **-0.8560** | -2.7858 |
+
+Choice of the two fixed times for `grid-de` (20,000 evaluations, seed 0):
+
+| Fixed times | medium | hard |
+|---|---|---|
+| t = 0 and T | -0.3242 | -0.3171 |
+| t = 0 and 2T | -0.8049 | **-0.8560** |
+| t = T and 2T | **-0.8786** | -0.4634 |
+
+t = 0 and 2T is used because it works well on both problems.
 
 Score a saved solution:
 

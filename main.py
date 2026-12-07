@@ -9,6 +9,7 @@ Score a saved solution:
 Run an optimiser and save the best solution:
     python main.py optimize --problem easy --method random --evaluations 20000
     python main.py optimize --problem easy --method de --evaluations 60000
+    python main.py optimize --problem medium --method grid-de --evaluations 20000
 """
 
 import argparse
@@ -20,6 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 
 from interferometry.config import MU, get_problem          # noqa: E402
 from interferometry.objective import Objective              # noqa: E402
+from interferometry.grid_parametrization import GridParametrization  # noqa: E402
 from interferometry.optimizers import (                     # noqa: E402
     random_search,
     differential_evolution,
@@ -64,6 +66,18 @@ def command_optimize(args):
             crossover=args.crossover, seed=args.seed, target=objective.best_possible,
         )
         result.settings["velocity_scale"] = args.velocity_scale
+    elif args.method == "grid-de":
+        grid = GridParametrization(objective, times=(0, 2))
+        lower, upper = grid.bounds()
+        result = differential_evolution(
+            grid, lower, upper, args.evaluations,
+            population_size=args.population, mutation=args.mutation,
+            crossover=args.crossover, seed=args.seed, target=objective.best_possible,
+        )
+        result.method = "grid-de"
+        result.x = grid.to_vector(result.x)          # back to ESA's decision vector
+        result.value = objective(result.x)
+        result.settings["times"] = list(grid.times)
     else:
         raise ValueError(f"Unknown method: {args.method}")
 
@@ -84,7 +98,7 @@ def build_parser():
 
     optimize = commands.add_parser("optimize", help="run an optimiser and save the best solution")
     optimize.add_argument("--problem", required=True, help="easy, medium, hard or an ESA problem id")
-    optimize.add_argument("--method", default="de", choices=["random", "de"])
+    optimize.add_argument("--method", default="grid-de", choices=["random", "de", "grid-de"])
     optimize.add_argument("--evaluations", type=int, default=10000)
     optimize.add_argument("--seed", type=int, default=0)
     optimize.add_argument("--velocity-scale", type=float, default=0.1,
