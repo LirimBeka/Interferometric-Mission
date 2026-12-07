@@ -1,0 +1,15 @@
+{
+  "problem": "easy",
+  "problem_id": "tiny-observatory-in-dro",
+  "method": "grid-de",
+  "seed": 1,
+  "value": -0.14285714285714285,
+  "best_possible": -0.14285714285714285,
+  "sums_per_time": [
+    0.14285714285714285,
+    0.14285714285714285,
+    0.14285714285714285
+  ],
+  "n_evaluations": 1135,
+  "seconds": 0.5
+}

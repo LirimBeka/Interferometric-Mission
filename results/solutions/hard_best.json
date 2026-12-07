@@ -1,0 +1,15 @@
+{
+  "problem": "hard",
+  "problem_id": "large-observatory-in-halo",
+  "method": "grid-de",
+  "seed": 2,
+  "value": -1.0297441998810233,
+  "best_possible": -2.7858417608566333,
+  "sums_per_time": [
+    1.0547293277810827,
+    1.0297441998810233,
+    1.0618679357525282
+  ],
+  "n_evaluations": 100000,
+  "seconds": 64.1
+}

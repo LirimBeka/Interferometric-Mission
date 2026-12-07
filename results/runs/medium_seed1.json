@@ -1,0 +1,15 @@
+{
+  "problem": "medium",
+  "problem_id": "large-observatory-in-dro",
+  "method": "grid-de",
+  "seed": 1,
+  "value": -1.2736466389054133,
+  "best_possible": -2.7858417608566333,
+  "sums_per_time": [
+    1.2736466389054135,
+    1.2736466389054133,
+    1.3212373587150505
+  ],
+  "n_evaluations": 100000,
+  "seconds": 65.9
+}

@@ -1,0 +1,144 @@
+{
+  "best": {
+    "easy": -0.14285714285714285,
+    "hard": -1.0297441998810233,
+    "medium": -1.330755502676978
+  },
+  "runs": [
+    {
+      "problem": "easy",
+      "problem_id": "tiny-observatory-in-dro",
+      "method": "grid-de",
+      "seed": 0,
+      "value": -0.14285714285714285,
+      "best_possible": -0.14285714285714285,
+      "sums_per_time": [
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285
+      ],
+      "n_evaluations": 2717,
+      "seconds": 1.3
+    },
+    {
+      "problem": "easy",
+      "problem_id": "tiny-observatory-in-dro",
+      "method": "grid-de",
+      "seed": 1,
+      "value": -0.14285714285714285,
+      "best_possible": -0.14285714285714285,
+      "sums_per_time": [
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285
+      ],
+      "n_evaluations": 1135,
+      "seconds": 0.5
+    },
+    {
+      "problem": "easy",
+      "problem_id": "tiny-observatory-in-dro",
+      "method": "grid-de",
+      "seed": 2,
+      "value": -0.14285714285714285,
+      "best_possible": -0.14285714285714285,
+      "sums_per_time": [
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285
+      ],
+      "n_evaluations": 2567,
+      "seconds": 1.1
+    },
+    {
+      "problem": "hard",
+      "problem_id": "large-observatory-in-halo",
+      "method": "grid-de",
+      "seed": 0,
+      "value": -0.9881023200475907,
+      "best_possible": -2.7858417608566333,
+      "sums_per_time": [
+        1.0547293277810827,
+        0.9881023200475907,
+        1.1106484235574063
+      ],
+      "n_evaluations": 100000,
+      "seconds": 95.6
+    },
+    {
+      "problem": "hard",
+      "problem_id": "large-observatory-in-halo",
+      "method": "grid-de",
+      "seed": 1,
+      "value": -0.9904818560380726,
+      "best_possible": -2.7858417608566333,
+      "sums_per_time": [
+        1.0880428316478288,
+        0.9904818560380726,
+        1.0416418798334326
+      ],
+      "n_evaluations": 100000,
+      "seconds": 78.6
+    },
+    {
+      "problem": "hard",
+      "problem_id": "large-observatory-in-halo",
+      "method": "grid-de",
+      "seed": 2,
+      "value": -1.0297441998810233,
+      "best_possible": -2.7858417608566333,
+      "sums_per_time": [
+        1.0547293277810827,
+        1.0297441998810233,
+        1.0618679357525282
+      ],
+      "n_evaluations": 100000,
+      "seconds": 64.1
+    },
+    {
+      "problem": "medium",
+      "problem_id": "large-observatory-in-dro",
+      "method": "grid-de",
+      "seed": 0,
+      "value": -1.3081499107674004,
+      "best_possible": -2.7858417608566333,
+      "sums_per_time": [
+        1.328375966686496,
+        1.347412254610351,
+        1.3081499107674004
+      ],
+      "n_evaluations": 100000,
+      "seconds": 87.1
+    },
+    {
+      "problem": "medium",
+      "problem_id": "large-observatory-in-dro",
+      "method": "grid-de",
+      "seed": 1,
+      "value": -1.2736466389054133,
+      "best_possible": -2.7858417608566333,
+      "sums_per_time": [
+        1.2736466389054135,
+        1.2736466389054133,
+        1.3212373587150505
+      ],
+      "n_evaluations": 100000,
+      "seconds": 65.9
+    },
+    {
+      "problem": "medium",
+      "problem_id": "large-observatory-in-dro",
+      "method": "grid-de",
+      "seed": 2,
+      "value": -1.330755502676978,
+      "best_possible": -2.7858417608566333,
+      "sums_per_time": [
+        1.330755502676978,
+        1.4402141582391434,
+        1.3331350386674599
+      ],
+      "n_evaluations": 100000,
+      "seconds": 57.1
+    }
+  ]
+}

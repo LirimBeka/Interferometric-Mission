@@ -32,6 +32,7 @@ Done so far:
 - command line, random search baseline, saving results
 - differential evolution optimiser
 - search in grid positions at two observation times (`grid-de`)
+- final experiments and best solutions (`results/`)
 
 ## Setup
 
@@ -86,6 +87,30 @@ python main.py evaluate --problem easy --solution results/solutions/easy_random.
 ```
 
 `--problem` accepts `easy`, `medium`, `hard` or the official ESA problem id.
+
+## Final results
+
+`grid-de`, 100,000 evaluations per run, seeds 0, 1 and 2
+(`python run_experiments.py`, about 5 minutes per problem on a laptop):
+
+| Problem | seed 0 | seed 1 | seed 2 | best | best possible |
+|---|---|---|---|---|---|
+| easy | -0.142857 | -0.142857 | -0.142857 | **-0.142857** | -0.142857 |
+| medium | -1.308150 | -1.273647 | -1.330756 | **-1.330756** | -2.785842 |
+| hard | -0.988102 | -0.990482 | -1.029744 | **-1.029744** | -2.785842 |
+
+- easy reaches the best possible score in every run (after 1,135 to 2,717 evaluations).
+- medium and hard are still improving at the end of the budget: with 300,000
+  evaluations (seed 2) medium reaches -1.573468 and hard -1.102320.
+- hard is the most difficult problem: the halo orbit is unstable, and the
+  weakest plane is usually XZ at t = T.
+
+The best decision vectors are in `results/solutions/<problem>_best.npy`;
+`results/summary.json` lists every run. Check a solution with:
+
+```bash
+python main.py evaluate --problem medium --solution results/solutions/medium_best.npy
+```
 
 ## Running the tests
 
