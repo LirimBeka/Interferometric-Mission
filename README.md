@@ -34,6 +34,7 @@ Done so far:
 - search in grid positions at two observation times (`grid-de`)
 - final experiments and best solutions (`results/`)
 - submission files in ESA's format (`results/submissions/`)
+- figures: orbits, formations, optimiser progress (`results/figures/`)
 
 ## Setup
 
@@ -112,6 +113,21 @@ The best decision vectors are in `results/solutions/<problem>_best.npy`;
 ```bash
 python main.py evaluate --problem medium --solution results/solutions/medium_best.npy
 ```
+
+## Figures
+
+```bash
+python main.py plot --problem medium --solution results/solutions/medium_best.npy
+```
+
+writes three figures to `results/figures/`:
+- `<problem>_orbit.png`: the mothership orbit over one period
+- `<problem>_formation.png`: occupied grid squares at t = 0, T and 2T on the
+  XY, XZ and YZ planes, with the fill factor of every panel
+- `<problem>_convergence.png`: best value against evaluations for random
+  search, DE and grid-de (same budget, `--convergence-evaluations`, default 10,000)
+
+The committed figures were made with `--convergence-evaluations 20000`.
 
 ## Submitting to ESA's Optimize platform
 

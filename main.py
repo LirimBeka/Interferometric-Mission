@@ -13,6 +13,9 @@ Run an optimiser and save the best solution:
 
 Write an ESA submission file for a solution:
     python main.py submit --problem medium --solution results/solutions/medium_best.npy
+
+Make the figures for a problem:
+    python main.py plot --problem medium --solution results/solutions/medium_best.npy
 """
 
 import argparse
@@ -103,6 +106,27 @@ def command_submit(args):
     print(f"Submission written to {path}")
 
 
+def command_plot(args):
+    # Imported here so that the other commands do not need matplotlib
+    from interferometry.plotting import plot_orbit, plot_formation, convergence_runs, plot_convergence
+
+    config = get_problem(args.problem)
+    objective = Objective(config, MU)
+    folder = Path(args.output_dir)
+    written = [
+        plot_orbit(config, MU, folder / f"{config.name}_orbit.png"),
+        plot_formation(objective, load_vector(args.solution), folder / f"{config.name}_formation.png"),
+    ]
+    if args.convergence_evaluations > 0:
+        print(f"Running the three methods with {args.convergence_evaluations} evaluations each...")
+        runs = convergence_runs(objective, args.convergence_evaluations, seed=args.seed)
+        title = f"Optimiser progress, {config.name} problem (seed {args.seed})"
+        written.append(plot_convergence(runs, objective.best_possible, title,
+                                        folder / f"{config.name}_convergence.png"))
+    for path in written:
+        print(f"Saved {path}")
+
+
 def build_parser():
     parser = argparse.ArgumentParser(description="ESA SpOC-3 Interferometric Mission")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -133,6 +157,15 @@ def build_parser():
     submit.add_argument("--name", default="", help="title shown on the platform")
     submit.add_argument("--description", default="", help="description (default: the objective value)")
     submit.set_defaults(func=command_submit)
+
+    plot = commands.add_parser("plot", help="make the figures for a problem and a solution")
+    plot.add_argument("--problem", required=True, help="easy, medium, hard or an ESA problem id")
+    plot.add_argument("--solution", required=True, help="path to a .npy decision vector")
+    plot.add_argument("--convergence-evaluations", type=int, default=10000,
+                      help="budget per method for the progress figure (0 = skip it)")
+    plot.add_argument("--seed", type=int, default=0)
+    plot.add_argument("--output-dir", default="results/figures")
+    plot.set_defaults(func=command_plot)
 
     return parser
 
